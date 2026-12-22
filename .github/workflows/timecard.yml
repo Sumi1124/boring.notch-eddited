@@ -1,0 +1,36 @@
+name: TimeCard DMG
+on:
+  push:
+    paths:
+      - "TimeCard/**"
+      - ".github/workflows/timecard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: TimeCard
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Test
+        run: swift test
+      - name: Build DMG
+        run: ./scripts/build_dmg.sh
+      - name: Launch and capture screenshots
+        run: ./scripts/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TimeCard
+          path: TimeCard/dist/TimeCard.dmg
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TimeCard-screenshots
+          path: TimeCard/dist/screenshots/*.png
