@@ -14,15 +14,21 @@ on run argv
 				set e to item i of found
 				try
 					if role of e is "AXButton" then
+						-- SwiftUI puts a button's text on the button or on its children.
 						set labels to {}
+						set parts to {e}
 						try
-							set end of labels to (name of e) as text
+							set parts to parts & (entire contents of e)
 						end try
+						repeat with part in parts
+							repeat with attr in {"AXTitle", "AXDescription", "AXValue", "AXIdentifier"}
+								try
+									set end of labels to (value of attribute (attr as text) of part) as text
+								end try
+							end repeat
+						end repeat
 						try
-							set end of labels to (description of e) as text
-						end try
-						try
-							set end of labels to (value of attribute "AXLabel" of e) as text
+							set end of labels to "attributes: " & ((name of attributes of e) as text)
 						end try
 						set seen to seen & labels
 						if labels contains wanted then
