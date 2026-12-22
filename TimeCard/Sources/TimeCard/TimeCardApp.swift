@@ -103,12 +103,18 @@ struct EmptyState: View {
     let icon: String
     let title: String
     let message: String
+    var actionTitle: String?
+    var action: () -> Void = {}
 
     var body: some View {
         VStack(spacing: 10) {
             Image(systemName: icon).font(.system(size: 40)).foregroundStyle(.secondary)
             Text(title).font(.title3.bold())
             Text(message).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            if let actionTitle {
+                Button(actionTitle, action: action)
+                    .buttonStyle(.borderedProminent).controlSize(.large).padding(.top, 8)
+            }
         }
         .padding(40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

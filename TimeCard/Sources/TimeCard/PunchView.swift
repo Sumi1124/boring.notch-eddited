@@ -12,12 +12,9 @@ struct PunchView: View {
 
     var body: some View {
         if people.isEmpty {
-            VStack(spacing: 0) {
-                EmptyState(icon: "person.badge.plus", title: "まずスタッフを追加しましょう",
-                           message: "名前と時給を登録すると、ここで出勤・退勤を押せます。")
-                    .fixedSize(horizontal: false, vertical: true)
-                Button("スタッフを追加", action: openStaff).buttonStyle(.borderedProminent).controlSize(.large)
-            }
+            EmptyState(icon: "person.badge.plus", title: "まずスタッフを追加しましょう",
+                       message: "名前と時給を登録すると、ここで出勤・退勤を押せます。",
+                       actionTitle: "スタッフを追加", action: openStaff)
         } else {
             TimelineView(.periodic(from: Date(), by: 1)) { context in
                 ScrollView {
