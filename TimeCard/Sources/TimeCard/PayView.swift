@@ -88,6 +88,7 @@ struct PayView: View {
             VStack {
                 if !ready.isEmpty {
                     Button("支払った") { paying = staff }.buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("pay-mark")
                 }
                 if shifts.contains(where: \.isPaid) {
                     Button("支払いを取り消す") { undoing = staff }.buttonStyle(.link)

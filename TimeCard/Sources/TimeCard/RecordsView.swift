@@ -75,6 +75,7 @@ struct ShiftRow: View {
                 if shift.isPaid { Text("支払い済み").font(.callout).foregroundStyle(.green) }
             }
             Button("編集", action: edit)
+                .accessibilityIdentifier("shift-edit")
                 .disabled(shift.isPaid)
                 .help(shift.isPaid ? "支払い済みの勤務は、給料の画面で支払いを取り消すと編集できます" : "")
         }
@@ -137,6 +138,7 @@ struct ShiftEditor: View {
                         .labelsHidden()
                     }
                     Button { addBreak() } label: { Label("休憩を追加", systemImage: "plus") }
+                        .accessibilityIdentifier("break-add")
                 }
             }
             .formStyle(.grouped)
@@ -148,6 +150,7 @@ struct ShiftEditor: View {
                 Spacer()
                 Button("キャンセル") { dismiss() }.keyboardShortcut(.cancelAction)
                 Button("保存", action: save).keyboardShortcut(.defaultAction)
+                    .accessibilityIdentifier("shift-save")
             }
             .padding(20)
         }

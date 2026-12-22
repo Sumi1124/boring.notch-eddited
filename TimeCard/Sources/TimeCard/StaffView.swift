@@ -13,6 +13,7 @@ struct StaffView: View {
                 Spacer()
                 Button { editing = Staff() } label: { Label("スタッフを追加", systemImage: "plus") }
                     .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("staff-add")
             }
             .padding()
             Divider()
@@ -79,6 +80,7 @@ struct StaffEditor: View {
                     dismiss()
                 }
                 .keyboardShortcut(.defaultAction).disabled(!valid)
+                .accessibilityIdentifier("staff-save")
             }
             .padding(20)
         }

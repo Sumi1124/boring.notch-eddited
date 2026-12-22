@@ -63,13 +63,13 @@ struct PunchCard: View {
             HStack {
                 if let open {
                     if open.isOnBreak {
-                        big("休憩終わり") { store.endBreak(staff.id) }
+                        big("休憩終わり", id: "break-end") { store.endBreak(staff.id) }
                     } else {
-                        big("休憩") { store.startBreak(staff.id) }
+                        big("休憩", id: "break-start") { store.startBreak(staff.id) }
                     }
-                    big("退勤") { store.clockOut(staff.id) }.buttonStyle(.borderedProminent).tint(.red)
+                    big("退勤", id: "clock-out") { store.clockOut(staff.id) }.buttonStyle(.borderedProminent).tint(.red)
                 } else {
-                    big("出勤") { store.clockIn(staff) }.buttonStyle(.borderedProminent)
+                    big("出勤", id: "clock-in") { store.clockIn(staff) }.buttonStyle(.borderedProminent)
                 }
             }
             .controlSize(.large)
@@ -79,9 +79,10 @@ struct PunchCard: View {
         .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(nsColor: .separatorColor)))
     }
 
-    private func big(_ title: String, action: @escaping () -> Void) -> some View {
+    private func big(_ title: String, id: String, action: @escaping () -> Void) -> some View {
         Button(action: action) { Text(title).frame(maxWidth: .infinity) }
             .accessibilityLabel("\(staff.name) \(title)")
+            .accessibilityIdentifier(id)
     }
 
     private func status(_ open: Shift?) -> some View {

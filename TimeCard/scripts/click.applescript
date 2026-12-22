@@ -1,4 +1,4 @@
--- Usage: osascript click.applescript <pid> <button label>
+-- Usage: osascript click.applescript <pid> <button identifier or title>
 on run argv
 	set thePid to (item 1 of argv) as integer
 	set wanted to item 2 of argv
